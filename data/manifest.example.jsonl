@@ -1,0 +1,4 @@
+{"clip_id": "si-0001", "lane": "si", "audio": "si/si-0001.wav", "text": "මගේ ගිණුමේ ශේෂය දැනගන්න පුළුවන්ද?", "speaker_id": "spk01", "source": "recorded-2026", "license": "CC-BY-4.0", "split": "public"}
+{"clip_id": "en-0001", "lane": "en", "audio": "en/en-0001.wav", "text": "Can you send the delivery to my office in Nugegoda instead?", "speaker_id": "spk02", "source": "recorded-2026", "license": "CC-BY-4.0", "split": "public"}
+{"clip_id": "mx-0001", "lane": "mixed", "audio": "mixed/mx-0001.wav", "text": "මගේ order එක තාම deliver වෙලා නෑ.", "speaker_id": "spk01", "source": "recorded-2026", "license": "CC-BY-4.0", "split": "hidden"}
+{"clip_id": "slr52-0001", "lane": "si", "audio": "openslr52/xxxx.flac", "text": "(transcript from utt_spk_text.tsv)", "speaker_id": "slr52-anon", "source": "openslr-52", "license": "see OpenSLR 52 LICENSE.txt", "split": "public"}

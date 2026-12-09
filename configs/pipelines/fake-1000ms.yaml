@@ -1,0 +1,6 @@
+# Not a real pipeline. Used with svbench.e2e.fake_agent to check that the stopwatch is accurate.
+# The fake agent replies 500 ms (silence detection) + 1000 ms (SVBENCH_FAKE_DELAY_MS) after the caller stops.
+# Expect the measured p50 to be close to 1500 ms plus a small, steady network overhead.
+id: fake-1000ms
+label: "Stopwatch check (fake agent, 1.5 s known delay)"
+lane: si

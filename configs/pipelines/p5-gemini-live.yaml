@@ -1,0 +1,19 @@
+# Pipeline 5: speech in, speech out. One model hears and speaks; there is no separate STT or TTS.
+# Google lists Sinhala for its 3.x Live native-audio models (Dec 2026). Check the model name in week 1.
+id: p5-gemini-live
+label: "Gemini Live (speech to speech)"
+lane: si
+realtime:
+  id: gemini-live
+  provider: google
+  class: realtime.RealtimeModel
+  language_option: language
+  languages: {si: si-LK, mixed: si-LK, en: en-IN}
+  options:
+    model: gemini-3.8-live
+instructions: |
+  You are a friendly phone assistant for a Sri Lankan delivery and banking help line.
+  Reply in the same language the caller uses: Sinhala, English, or a natural mix of both.
+  Keep every reply to one or two short sentences. Do not use lists, emojis or markdown.
+  If you do not know something, say so briefly and offer to connect the caller to a person.
+greeting: "ආයුබෝවන්! මම ඔබට උදව් කරන්නේ කොහොමද?"

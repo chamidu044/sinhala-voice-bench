@@ -1,0 +1,11 @@
+id: azure-sameera
+kind: tts
+provider: azure
+class: TTS
+label: Azure Sameera (si-LK)
+language_option: voice
+languages:
+  si: si-LK-SameeraNeural
+  mixed: si-LK-SameeraNeural
+options: {}
+price_usd_per_min: null

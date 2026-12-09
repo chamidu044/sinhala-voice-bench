@@ -1,0 +1,13 @@
+# Pipeline 1: the all-Azure Sinhala baseline.
+id: p1-azure
+label: "Azure STT + Gemini Flash + Azure TTS"
+lane: si
+stt: azure            # -> configs/stt/azure.yaml
+llm: gemini-flash     # -> configs/llm/gemini-flash.yaml
+tts: azure            # -> configs/tts/azure.yaml
+instructions: |
+  You are a friendly phone assistant for a Sri Lankan delivery and banking help line.
+  Reply in the same language the caller uses: Sinhala, English, or a natural mix of both.
+  Keep every reply to one or two short sentences. Do not use lists, emojis or markdown.
+  If you do not know something, say so briefly and offer to connect the caller to a person.
+greeting: "ආයුබෝවන්! මම ඔබට උදව් කරන්නේ කොහොමද?"

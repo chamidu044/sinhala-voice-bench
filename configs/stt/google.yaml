@@ -1,0 +1,22 @@
+# Google Cloud Speech-to-Text v2, Chirp 2 model.
+# Keys: GOOGLE_APPLICATION_CREDENTIALS (path to a service account JSON) and GOOGLE_CLOUD_PROJECT
+# Sinhala on chirp_2 is listed for asia-southeast1 (Dec 2026). Streaming support for Sinhala is NOT confirmed:
+# if the smoke test fails, set mode: batch and say so in the results.
+id: google-chirp2
+kind: stt
+provider: google
+class: STT
+label: Google Cloud STT (Chirp 2)
+language_option: languages
+language_as_list: true
+languages:
+  si: si-LK
+  en: en-IN
+  mixed: si-LK
+options:
+  model: chirp_2
+  location: asia-southeast1
+  detect_language: false
+mode: stream
+price_usd_per_min: 0.016
+price_note: "List price Dec 2026; new Google Cloud accounts get $300 credit"

@@ -1,0 +1,20 @@
+# Pipeline 4: ElevenLabs end to end. Only enable if the week 1 smoke test shows Sinhala works
+# in Scribe realtime and in ElevenLabs TTS. Rename to p4-elevenlabs.yaml to enable.
+id: p4-elevenlabs
+label: "ElevenLabs Scribe + Gemini Flash + ElevenLabs TTS"
+lane: si
+stt:
+  id: elevenlabs-scribe-realtime
+  provider: elevenlabs
+  class: STT
+  language_option: language_code
+  languages: {si: sin, mixed: sin, en: eng}
+  options: {use_realtime: true}
+llm: gemini-flash
+tts: elevenlabs
+instructions: |
+  You are a friendly phone assistant for a Sri Lankan delivery and banking help line.
+  Reply in the same language the caller uses: Sinhala, English, or a natural mix of both.
+  Keep every reply to one or two short sentences. Do not use lists, emojis or markdown.
+  If you do not know something, say so briefly and offer to connect the caller to a person.
+greeting: "ආයුබෝවන්! මම ඔබට උදව් කරන්නේ කොහොමද?"

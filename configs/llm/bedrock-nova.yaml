@@ -1,0 +1,9 @@
+# Amazon Bedrock, for the all-AWS pipeline. Enable model access for this model in the Bedrock console first.
+id: bedrock-nova-lite
+kind: llm
+provider: aws
+class: LLM
+label: Amazon Nova 2 Lite (Bedrock)
+options:
+  model: amazon.nova-2-lite-v1:0
+  temperature: 0.3

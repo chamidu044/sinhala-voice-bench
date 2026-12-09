@@ -1,0 +1,13 @@
+# ElevenLabs multilingual TTS. Sinhala support NOT confirmed (Dec 2026); try it in the week 1 smoke test.
+# Pick a voice_id from your ElevenLabs voice library. Rename to elevenlabs.yaml to enable.
+id: elevenlabs-tts
+kind: tts
+provider: elevenlabs
+class: TTS
+label: ElevenLabs multilingual
+languages:
+  si: ""
+  mixed: ""
+options:
+  model: eleven_multilingual_v2
+price_usd_per_min: null

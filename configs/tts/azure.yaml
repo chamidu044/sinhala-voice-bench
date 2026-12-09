@@ -1,0 +1,15 @@
+# Azure neural voices. Sinhala voices: si-LK-ThiliniNeural (female), si-LK-SameeraNeural (male).
+# Here "languages" picks the voice for each lane, because Azure chooses language by voice.
+id: azure-thilini
+kind: tts
+provider: azure
+class: TTS
+label: Azure Thilini (si-LK)
+language_option: voice
+languages:
+  si: si-LK-ThiliniNeural
+  mixed: si-LK-ThiliniNeural
+  en: en-IN-NeerjaNeural
+options: {}
+price_usd_per_min: null
+price_note: "Free tier F0: 0.5 million characters per month"

@@ -1,0 +1,13 @@
+# Google Cloud TTS. Sinhala voice availability NOT confirmed (Dec 2026).
+# Check https://docs.cloud.google.com/text-to-speech/docs/list-voices-and-types in week 1, then rename to google.yaml.
+id: google-tts
+kind: tts
+provider: google
+class: TTS
+label: Google Cloud TTS
+language_option: language
+languages:
+  si: si-LK
+  mixed: si-LK
+options: {}
+price_usd_per_min: null

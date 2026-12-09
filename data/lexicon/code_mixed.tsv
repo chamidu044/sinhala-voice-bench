@@ -1,0 +1,28 @@
+# Spelling variants for English words inside Sinhala speech.
+# Format: <variant as a service might write it> TAB <canonical form used in our reference transcripts>
+# Our references write English words in Latin script, so the canonical form is the English spelling.
+# This is a starter list. Add a line whenever a service writes a word in a way a Sri Lankan reader
+# would accept as the same word, and mention it in the pull request.
+ඕඩර්	order
+ඕඩරය	order
+ඩිලිවර්	deliver
+ඩිලිවරි	delivery
+ඇකවුන්ට්	account
+බැලන්ස්	balance
+කාඩ්	card
+කාඩ්පත	card
+ලෝන්	loan
+ඇප්	app
+මැසේජ්	message
+ඕකේ	ok
+okay	ok
+ප්ලීස්	please
+ටයිම්	time
+අපොයින්ට්මන්ට්	appointment
+ෆෝන්	phone
+නම්බර්	number
+පේමන්ට්	payment
+බිල්	bill
+චෙක්	check
+බ්ලොක්	block
+බුක්	book

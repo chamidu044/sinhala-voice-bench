@@ -1,0 +1,20 @@
+# ElevenLabs Scribe (batch). Optional.
+# Key: ELEVEN_API_KEY
+# Sinhala is supported in batch (ElevenLabs lists it in its 25-50% WER band). Realtime support for Sinhala is not confirmed,
+# so v0.1 scores it in batch mode and keeps it out of streaming timing.
+# Check the language code in week 1: ElevenLabs accepts ISO 639-1 or 639-3 ("si" or "sin").
+id: elevenlabs-scribe
+kind: stt
+provider: elevenlabs
+class: STT
+label: ElevenLabs Scribe
+language_option: language_code
+languages:
+  si: sin
+  en: eng
+  mixed: sin
+options:
+  use_realtime: false
+mode: batch
+price_usd_per_min: 0.0033
+price_note: "$0.20 per hour list price Dec 2026; free plan includes 5 hours per month"

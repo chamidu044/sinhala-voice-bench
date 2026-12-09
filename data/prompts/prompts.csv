@@ -1,0 +1,13 @@
+prompt_id,lane,domain,text,notes
+si-001,si,banking,මගේ ගිණුමේ ශේෂය දැනගන්න පුළුවන්ද?,starter example: please review wording
+si-002,si,appointments,මට හෙට උදේ දහයට වෛද්‍යවරයෙක් හමුවෙන්න වේලාවක් ඕනේ.,has a time; numbers are hard for STT
+si-003,si,delivery,මගේ පාර්සලය තාම ලැබුණේ නැහැ.,
+si-004,si,telco,කරුණාකර මගේ දුරකථන අංකය වෙනස් කරන්න.,
+en-001,en,delivery,"Hi, I want to check the status of my order, the number is four five two one.",read the digits one by one
+en-002,en,delivery,Can you send the delivery to my office in Nugegoda instead?,Sri Lankan place name
+en-003,en,banking,I was charged twice for the same bill last week.,
+en-004,en,banking,What time does the Kandy branch close on Saturdays?,
+mx-001,mixed,delivery,මගේ order එක තාම deliver වෙලා නෑ.,English words in Latin script in the reference
+mx-002,mixed,banking,මට account balance එක check කරන්න ඕනේ.,
+mx-003,mixed,banking,Card එක block කරන්න පුළුවන්ද please?,
+mx-004,mixed,appointments,හෙට appointment එකක් book කරන්න පුළුවන්ද?,

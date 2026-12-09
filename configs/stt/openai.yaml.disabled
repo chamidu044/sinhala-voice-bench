@@ -1,0 +1,16 @@
+# OpenAI gpt-4o-transcribe (batch). Optional, costs money: rename to openai.yaml to enable.
+# Key: OPENAI_API_KEY
+id: openai-4o-transcribe
+kind: stt
+provider: openai
+class: STT
+label: OpenAI gpt-4o-transcribe
+language_option: language
+languages:
+  si: si
+  en: en
+  mixed: si
+options:
+  model: gpt-4o-transcribe
+mode: batch
+price_usd_per_min: null

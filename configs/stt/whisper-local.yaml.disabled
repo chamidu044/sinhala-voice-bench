@@ -1,0 +1,19 @@
+# Open-source Whisper running on your own machine, through any OpenAI-compatible server
+# (for example speaches / faster-whisper-server). Free, but needs a decent GPU or patience.
+# Rename to whisper-local.yaml to enable. No API key needed (api_key is a placeholder).
+id: whisper-large-v3-local
+kind: stt
+provider: openai
+class: STT
+label: Whisper large-v3 (self-hosted)
+language_option: language
+languages:
+  si: si
+  en: en
+  mixed: si
+options:
+  model: Systran/faster-whisper-large-v3
+  base_url: http://localhost:8000/v1
+  api_key: local
+mode: batch
+price_usd_per_min: 0

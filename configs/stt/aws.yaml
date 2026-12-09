@@ -1,0 +1,18 @@
+# Amazon Transcribe, streaming.
+# Keys: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION in your .env
+# Sinhala (si-LK) batch and streaming support confirmed in AWS docs, Dec 2026.
+# Note: si-LK streaming is not offered in a few regions (for example Tokyo). ap-south-1 (Mumbai) is a good choice from Sri Lanka.
+id: aws-transcribe
+kind: stt
+provider: aws
+class: STT
+label: Amazon Transcribe
+language_option: language
+languages:
+  si: si-LK
+  en: en-IN
+  mixed: si-LK
+options: {}
+mode: stream
+price_usd_per_min: null  # fill from https://aws.amazon.com/transcribe/pricing/ on the run date
+price_note: "Free tier: 60 minutes per month for the first 12 months"

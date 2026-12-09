@@ -1,0 +1,17 @@
+# Azure AI Speech, real-time recognition.
+# Keys: AZURE_SPEECH_KEY and AZURE_SPEECH_REGION in your .env
+# Sinhala (si-LK) real-time support confirmed in Azure docs, Dec 2026.
+id: azure-stt
+kind: stt
+provider: azure          # -> livekit.plugins.azure
+class: STT
+label: Azure AI Speech
+language_option: language
+languages:
+  si: si-LK
+  en: en-IN              # there is no en-LK locale; en-IN is the closest
+  mixed: si-LK
+options: {}
+mode: stream
+price_usd_per_min: null  # fill from https://azure.microsoft.com/pricing/details/speech/ on the run date
+price_note: "Free tier F0: 5 audio hours per month"

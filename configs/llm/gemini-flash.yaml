@@ -1,0 +1,11 @@
+# The fixed LLM used by most pipelines. Holding the LLM constant means differences
+# between pipelines come from speech-to-text and text-to-speech, not from the "brain".
+# Key: GOOGLE_API_KEY (from Google AI Studio)
+id: gemini-flash
+kind: llm
+provider: google
+class: LLM
+label: Gemini Flash
+options:
+  model: gemini-3.8-flash   # LiveKit plugin default, Dec 2026. Record the exact model in the write-up.
+  temperature: 0.3
