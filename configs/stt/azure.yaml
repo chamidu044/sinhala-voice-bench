@@ -13,5 +13,6 @@ languages:
   mixed: si-LK
 options: {}
 mode: stream
+max_concurrency: 1     # the free F0 tier allows one live stream at a time; raise it on a paid tier
 price_usd_per_min: null  # fill from https://azure.microsoft.com/pricing/details/speech/ on the run date
 price_note: "Free tier F0: 5 audio hours per month"

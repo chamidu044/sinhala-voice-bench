@@ -29,7 +29,7 @@ from livekit.agents import AgentServer, JobContext, cli
 
 from ..metrics.latency import DEFAULT_THRESHOLD_DBFS, frame_dbfs
 
-load_dotenv()
+load_dotenv(override=True)  # the repo .env wins over keys exported in your shell
 
 RATE = 16000
 FRAME_MS = 10

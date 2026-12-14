@@ -52,3 +52,37 @@ def test_all_configs_parse():
         if spec.id.startswith("fake"):
             continue
         assert spec.is_realtime or (spec.stt and spec.llm and spec.tts)
+
+
+def test_aws_region_comes_from_aws_default_region(monkeypatch):
+    pytest.importorskip("livekit.plugins.aws")
+    from svbench.registry import build_service, load_service
+
+    monkeypatch.delenv("AWS_REGION", raising=False)
+    monkeypatch.setenv("AWS_DEFAULT_REGION", "ap-south-1")
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "x")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "x")
+    stt = build_service(load_service(ROOT / "configs/stt/aws.yaml"), "si")
+    assert stt._config.region == "ap-south-1"
+
+
+def test_awscrt_invalid_state_noise_is_hidden(monkeypatch):
+    import sys
+    from concurrent.futures import InvalidStateError
+    from types import SimpleNamespace
+
+    from svbench import cli
+
+    seen = []
+    monkeypatch.setattr(sys, "unraisablehook", seen.append)
+    cli._quiet_awscrt_noise()
+
+    def tb_from(filename):
+        code = SimpleNamespace(co_filename=filename)
+        return SimpleNamespace(tb_frame=SimpleNamespace(f_code=code))
+
+    noise = SimpleNamespace(exc_type=InvalidStateError, exc_traceback=tb_from("/x/awscrt/http.py"))
+    other = SimpleNamespace(exc_type=InvalidStateError, exc_traceback=tb_from("/x/mine.py"))
+    sys.unraisablehook(noise)
+    sys.unraisablehook(other)
+    assert seen == [other]

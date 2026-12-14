@@ -15,6 +15,7 @@ YAML: each plugin reads its own environment variables (see .env.example).
 from __future__ import annotations
 
 import importlib
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -36,6 +37,7 @@ class ServiceSpec:
     price_usd_per_min: float | None = None
     price_note: str = ""
     mode: str = "stream"  # stt only: "stream" or "batch"
+    max_concurrency: int | None = None  # free tiers often allow only 1 stream at a time
     notes: str = ""
 
     @classmethod
@@ -74,6 +76,12 @@ def build_service(spec: ServiceSpec, lane: str | None = None) -> Any:
     module = importlib.import_module(f"livekit.plugins.{spec.provider}")
     cls = _resolve(module, spec.class_name)
     kwargs = dict(spec.options)
+    if spec.provider == "aws" and "region" not in kwargs:
+        # LiveKit's AWS plugins read AWS_REGION (not AWS_DEFAULT_REGION) and
+        # otherwise fall back to us-east-1. Use whichever one the user set.
+        region = os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION")
+        if region:
+            kwargs["region"] = region
     if lane and spec.language_option:
         if lane not in spec.languages:
             raise ValueError(f"{spec.id} has no language code for lane {lane!r}")

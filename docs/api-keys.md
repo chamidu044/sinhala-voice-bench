@@ -38,7 +38,7 @@ Gives: `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`
 
 ## 2. AWS: Amazon Transcribe and Bedrock
 
-Gives: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`
+Gives: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_REGION`
 
 1. Create an account at https://aws.amazon.com/free.
 2. Don't use the root account's keys. Open **IAM** in the console, choose **Users**, then **Create user**. Name it `svbench`. Don't give it console access.
@@ -69,7 +69,7 @@ Gives: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`
 
    Save it as `svbench-transcribe-bedrock` and attach it to the user.
 4. Open the user, go to **Security credentials**, then **Create access key**, and choose **Local code**. Copy both values into `.env`. The secret is shown only once.
-5. Set `AWS_DEFAULT_REGION=ap-south-1` (Mumbai). Sinhala streaming is not offered in a few regions such as Tokyo; Mumbai is close and supported.
+5. Set `AWS_DEFAULT_REGION=ap-south-1` and `AWS_REGION=ap-south-1` (Mumbai). The LiveKit AWS plugin reads `AWS_REGION` and quietly falls back to us-east-1 without it, so set both. Sinhala streaming is not offered in a few regions such as Tokyo; Mumbai is close and supported. If your account was made with AWS's newer sign-up (the console shows a **Project** name), the project is locked to one region and every other region returns 403. Use your project's region instead (for example `ap-southeast-2`, Sydney). Transcribe also needs the **Paid Plan** on that sign-up; the Free Tier blocks it.
 6. Bedrock model access: open **Amazon Bedrock** in the same region. Under **Model access**, request access to **Amazon Nova 2 Lite**, the model used in `configs/llm/bedrock-nova.yaml`. If it isn't offered in Mumbai, pick a region where it is and change `AWS_DEFAULT_REGION` (Transcribe must also support Sinhala streaming there).
 7. Budget alert: **Billing and Cost Management**, then **Budgets**, then **Create budget**. Use the zero-spend or $5 monthly template.
 

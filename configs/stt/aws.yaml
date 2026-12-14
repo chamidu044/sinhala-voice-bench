@@ -14,5 +14,6 @@ languages:
   mixed: si-LK
 options: {}
 mode: stream
+max_concurrency: 1     # parallel streams from one machine stall in the AWS SDK; one at a time is reliable
 price_usd_per_min: null  # fill from https://aws.amazon.com/transcribe/pricing/ on the run date
 price_note: "Free tier: 60 minutes per month for the first 12 months"

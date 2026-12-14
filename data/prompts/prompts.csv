@@ -3,11 +3,59 @@ si-001,si,banking,මගේ ගිණුමේ ශේෂය දැනගන්�
 si-002,si,appointments,මට හෙට උදේ දහයට වෛද්‍යවරයෙක් හමුවෙන්න වේලාවක් ඕනේ.,has a time; numbers are hard for STT
 si-003,si,delivery,මගේ පාර්සලය තාම ලැබුණේ නැහැ.,
 si-004,si,telco,කරුණාකර මගේ දුරකථන අංකය වෙනස් කරන්න.,
+si-005,si,banking,මගේ කාඩ්පත නැති වුණා. ඒක නවත්වන්න ඕනේ.,
+si-006,si,banking,ඊයේ මගේ ගිණුමෙන් රුපියල් පන්දහසක් අඩු වෙලා තියෙනවා.,amount spoken in words
+si-007,si,delivery,පාර්සලය කොළඹ හතට එවන්න පුළුවන්ද?,place name with a number
+si-008,si,delivery,බෙදාහරින්නා අද කීයටද එන්නේ?,
+si-009,si,telco,මගේ දුරකථනයට ඇමතුම් එන්නේ නැහැ.,
+si-010,si,telco,මාසික බිල්පත ගෙවන්න අන්තිම දිනය කවදාද?,
+si-011,si,appointments,ලබන සඳුදා හවස තුනට වේලාවක් වෙන් කරන්න පුළුවන්ද?,day and time
+si-012,si,appointments,මට හෙට එන්න බැහැ. වේලාව වෙනස් කරන්න පුළුවන්ද?,
+si-013,si,utilities,අපේ ගෙදර විදුලිය නැති වෙලා පැය දෙකක් වෙනවා.,
+si-014,si,utilities,ජල බිල්පත වැඩියි කියලා පැමිණිල්ලක් කරන්න ඕනේ.,
+si-015,si,insurance,මගේ වාහනය අනතුරකට ලක් වුණා. මොකක්ද කරන්න ඕනේ?,
+si-016,si,travel,ගාල්ලට යන ඊළඟ දුම්රිය කීයටද?,place name
+si-017,si,banking,මගේ ගිණුම් අංකය එක දෙක තුන හතර පහ හය.,read the digits one by one
+si-018,si,general,කරුණාකර මට නියෝජිතයෙක් එක්ක කතා කරන්න දෙන්න.,
+si-019,si,general,"හරි, ස්තුතියි. එච්චරයි.",short closing turn
+si-020,si,general,"නැහැ, මම කිව්වේ ඒක නෙවෙයි.",short correction turn
 en-001,en,delivery,"Hi, I want to check the status of my order, the number is four five two one.",read the digits one by one
 en-002,en,delivery,Can you send the delivery to my office in Nugegoda instead?,Sri Lankan place name
 en-003,en,banking,I was charged twice for the same bill last week.,
 en-004,en,banking,What time does the Kandy branch close on Saturdays?,
+en-005,en,telco,My internet has been very slow since yesterday evening.,
+en-006,en,telco,I'd like to activate a roaming package before I travel to Dubai.,
+en-007,en,banking,"Please block my debit card, I think I lost it in Pettah.",Sri Lankan place name
+en-008,en,banking,Can I get a loan of five lakhs for a three wheeler?,Sri Lankan English words
+en-009,en,delivery,"The rider called me but I was in a meeting, can he come after five?",
+en-010,en,delivery,"My address is forty two Galle Road, Wellawatte.",address with a number
+en-011,en,appointments,I need to see a doctor at the Kandy hospital on Thursday morning.,
+en-012,en,appointments,Can you cancel my appointment on the twenty third?,date
+en-013,en,utilities,There's been no water in Maharagama since this morning.,place name
+en-014,en,insurance,"I want to claim insurance for my bike, the number is W P B A D four five two one.",read the plate letter by letter
+en-015,en,travel,Is the Colombo to Jaffna bus running tonight?,place names
+en-016,en,banking,How much does it cost to send money to my brother's account?,
+en-017,en,general,My NIC number is nine eight one two three four five six seven V.,ID number read digit by digit
+en-018,en,general,"Can I speak to someone in Sinhala, please?",
+en-019,en,general,"Yes, that's correct.",short confirmation turn
+en-020,en,general,"No no, I said Tuesday, not Thursday.",short correction turn
 mx-001,mixed,delivery,මගේ order එක තාම deliver වෙලා නෑ.,English words in Latin script in the reference
 mx-002,mixed,banking,මට account balance එක check කරන්න ඕනේ.,
 mx-003,mixed,banking,Card එක block කරන්න පුළුවන්ද please?,
 mx-004,mixed,appointments,හෙට appointment එකක් book කරන්න පුළුවන්ද?,
+mx-005,mixed,telco,"මගේ data package එක ඉවර වෙලා, අලුත් එකක් activate කරන්නේ කොහොමද?",
+mx-006,mixed,telco,"Signal එක හරියට නෑ, calls drop වෙනවා.",
+mx-007,mixed,banking,"ATM එකෙන් සල්ලි ආවේ නෑ, ඒත් account එකෙන් කැපිලා.",
+mx-008,mixed,banking,Online banking password එක reset කරන්න ඕනේ.,
+mx-009,mixed,delivery,Rider ට කියන්න gate එක ළඟට එන්න කියලා.,
+mx-010,mixed,delivery,මම order කරපු item එක wrong එකක් ආවේ.,
+mx-011,mixed,appointments,Doctor ගේ channel එකක් Friday ට book කරන්න පුළුවන්ද?,
+mx-012,mixed,appointments,මගේ appointment එක next week ට postpone කරන්න.,
+mx-013,mixed,utilities,Electricity bill එක මේ මාසේ ගොඩක් වැඩියි.,
+mx-014,mixed,insurance,Claim එක submit කරලා දැන් සති දෙකක් වෙනවා.,
+mx-015,mixed,travel,Train ticket එකක් online book කරන්න පුළුවන්ද?,
+mx-016,mixed,banking,Loan එකේ installment එක කීයද?,
+mx-017,mixed,general,"Sorry, මට ඇහුණේ නෑ, ආයේ කියන්න පුළුවන්ද?",
+mx-018,mixed,general,Agent කෙනෙක් එක්ක connect කරන්න please.,
+mx-019,mixed,general,"OK, thank you, ඒ ඇති.",short closing turn
+mx-020,mixed,delivery,Refund එක කවදද account එකට එන්නේ?,

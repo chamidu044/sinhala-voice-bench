@@ -65,7 +65,14 @@ def stt_table(rows: list[dict[str, Any]], lexicon: Lexicon) -> list[dict[str, An
         groups[(r["lane"], r["service_id"], r["audio"])].append(r)
 
     out = []
-    for (lane, service, audio), rs in sorted(groups.items()):
+    for (lane, service, audio), all_rs in sorted(groups.items()):
+        # Headline numbers and CIs come from the first pass only: repeats of the
+        # same clip are not new clips, so pooling them would fake a narrower CI.
+        # The other passes only feed the "WER across repeats" range.
+        by_rep: dict[int, list[dict[str, Any]]] = defaultdict(list)
+        for r in all_rs:
+            by_rep[int(r.get("repeat", 0))].append(r)
+        rs = by_rep[min(by_rep)]
         ok = [r for r in rs if "error" not in r]
         pairs = [(r["reference"], r.get("hypothesis", "")) for r in ok]
         row: dict[str, Any] = {
@@ -91,6 +98,17 @@ def stt_table(rows: list[dict[str, Any]], lexicon: Lexicon) -> list[dict[str, An
             fin = [r["finalisation_ms"] for r in ok if r.get("finalisation_ms") is not None]
             if fin:
                 row["finalisation_p50_ms"] = percentile(fin, 50)
+            if len(by_rep) > 1:
+                rep_wers = []
+                for reps in by_rep.values():
+                    rep_pairs = [
+                        (r["reference"], r.get("hypothesis", "")) for r in reps if "error" not in r
+                    ]
+                    if rep_pairs:
+                        rep_wers.append(_rate_ci(rep_pairs, "word")[0])
+                row.update(
+                    repeats=len(by_rep), wer_rep_min=min(rep_wers), wer_rep_max=max(rep_wers)
+                )
         out.append(row)
     return out
 
@@ -173,6 +191,9 @@ def to_markdown(stt: list[dict], tts: list[dict], e2e: list[dict]) -> str:
         headers = ["Service", "Audio", "WER % (95% CI)", "CER % (95% CI)"]
         if lane == "mixed":
             headers += ["Mixed error %", "Sinhala words %", "English words %"]
+        show_repeats = any(r.get("repeats") for r in rows)
+        if show_repeats:
+            headers += ["WER % across repeats"]
         headers += ["Final transcript p50 (ms)", "Clips", "Failed"]
         lines = []
         for r in rows:
@@ -188,6 +209,12 @@ def to_markdown(stt: list[dict], tts: list[dict], e2e: list[dict]) -> str:
                     _pct(r["mixed_si_word_error"]),
                     _pct(r["mixed_en_word_error"]),
                 ]
+            if show_repeats:
+                line.append(
+                    f"{_pct(r['wer_rep_min'])}-{_pct(r['wer_rep_max'])} ({r['repeats']} runs)"
+                    if r.get("repeats")
+                    else "-"
+                )
             fin = r.get("finalisation_p50_ms")
             line += [f"{fin:.0f}" if fin is not None else "-", str(r["clips"]), str(r["failed"])]
             lines.append(line)
@@ -276,12 +303,31 @@ def _write_csv(path: Path, tables: dict[str, list[dict[str, Any]]]) -> None:
                 w.writerow({"table": name, **r})
 
 
+def _active_service_ids(configs_dir: str = "configs") -> set[str]:
+    from .registry import load_services
+
+    ids: set[str] = set()
+    for kind in ("stt", "tts"):
+        folder = Path(configs_dir) / kind
+        if folder.exists():
+            ids |= {s.id for s in load_services(folder)}
+    return ids
+
+
 def build(
     results_dir: str = "results",
     lexicon_path: str = "data/lexicon/code_mixed.tsv",
     readme: str | None = "README.md",
+    configs_dir: str | None = "configs",
 ) -> str:
     rows = list(read_results(results_dir))
+    # Only show services that are still enabled in configs/. A renamed or
+    # disabled service keeps its old results on disk, but drops off the board.
+    active = _active_service_ids(configs_dir) if configs_dir else set()
+    if active:
+        rows = [
+            r for r in rows if r["bench"] not in ("stt", "tts") or r.get("service_id") in active
+        ]
     lex = Lexicon.from_tsv(lexicon_path) if Path(lexicon_path).exists() else Lexicon()
     stt, tts, e2e = stt_table(rows, lex), tts_table(rows), e2e_table(rows)
     md = to_markdown(stt, tts, e2e)

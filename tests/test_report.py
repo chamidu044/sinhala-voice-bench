@@ -1,5 +1,6 @@
 from svbench import report
-from svbench.results import ResultWriter
+from svbench.metrics.errors import Lexicon
+from svbench.results import ResultWriter, read_results
 
 
 def test_report_builds_tables_from_results(tmp_path):
@@ -29,7 +30,9 @@ def test_report_builds_tables_from_results(tmp_path):
                 split="public",
                 response_latency_ms=1000 + 10 * i,
             )
-    md = report.build(str(tmp_path), lexicon_path="data/lexicon/code_mixed.tsv", readme=None)
+    md = report.build(
+        str(tmp_path), lexicon_path="data/lexicon/code_mixed.tsv", readme=None, configs_dir=None
+    )
     assert "Code-mixed" in md and "svc-a" in md
     assert "33.3" in md  # plain WER: 1 of 3 words differs by script
     assert "| 0.0 |" in md  # mixed error rate forgives the script choice
@@ -39,3 +42,28 @@ def test_report_builds_tables_from_results(tmp_path):
 
 def test_report_with_no_results(tmp_path):
     assert "No results yet" in report.build(str(tmp_path), readme=None)
+
+
+def test_repeats_show_a_range_without_pooling_clips(tmp_path):
+    with ResultWriter("stt", tmp_path) as w:
+        for rep, hyp in enumerate(["a b c d", "a b c x", "a x c x"]):
+            for i in range(4):
+                w.write(
+                    service_id="svc-r",
+                    provider="x",
+                    mode="stream",
+                    clip_id=f"c{i}",
+                    lane="en",
+                    split="public",
+                    audio="16k",
+                    reference="a b c d",
+                    hypothesis=hyp,
+                    repeat=rep,
+                )
+    rows = report.stt_table(list(read_results(tmp_path)), Lexicon({}))
+    (row,) = rows
+    assert row["clips"] == 4  # first pass only, not 12
+    assert row["wer"] == 0.0
+    assert (row["wer_rep_min"], row["wer_rep_max"], row["repeats"]) == (0.0, 0.5, 3)
+    md = report.build(str(tmp_path), readme=None, configs_dir=None)
+    assert "0.0-50.0 (3 runs)" in md

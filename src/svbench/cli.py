@@ -4,6 +4,7 @@
     svbench validate-data             check the manifest and that every audio file exists
     svbench stt  --limit 5            smoke test: 5 clips per lane through every STT service
     svbench stt                       the full speech-to-text bench
+    svbench stt --repeats 3           the same, three passes (use this for published numbers)
     svbench tts  --judge azure        the TTS round-trip bench
     svbench e2e  --pipeline configs/pipelines/p1-azure.yaml
     svbench report                    rebuild the leaderboard from results/
@@ -100,6 +101,7 @@ def cmd_stt(args) -> int:  # type: ignore[no-untyped-def]
             _clips(args),
             telephone_modes=modes,
             concurrency=args.concurrency,
+            repeats=args.repeats,
             data_dir=args.data_dir,
         )
     )
@@ -112,7 +114,6 @@ def cmd_tts(args) -> int:  # type: ignore[no-untyped-def]
 
     services = _services(args.services_dir, args.service)
     judge = load_service(Path("configs/stt") / f"{args.judge}.yaml")
-    judge.mode = "batch"
     path = asyncio.run(tts_bench.run(services, judge, _clips(args)))
     print(f"wrote {path}\nnext: svbench report")
     return 0
@@ -181,6 +182,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sp.add_argument("--no-phone", action="store_true", help="skip the 8 kHz phone-line copy")
     sp.add_argument("--concurrency", type=int, default=4)
+    sp.add_argument(
+        "--repeats",
+        type=int,
+        default=1,
+        help="send every clip N times; services are not always consistent (3 for published runs)",
+    )
     sp.set_defaults(func=cmd_stt)
 
     sp = sub.add_parser("tts", help="run the TTS round-trip bench")
@@ -208,8 +215,29 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
+def _quiet_awscrt_noise() -> None:
+    """Hide a harmless traceback from the AWS SDK.
+
+    When a connection attempt is cancelled, awscrt later tries to set the result
+    on the already-cancelled future and Python prints "Exception ignored ...
+    InvalidStateError". Nothing is lost; real failures still show up as failed
+    clips. Every other unraisable error is printed as usual.
+    """
+    default = sys.unraisablehook
+
+    def hook(u: sys.UnraisableHookArgs) -> None:
+        tb = u.exc_traceback
+        from_awscrt = tb is not None and "awscrt" in tb.tb_frame.f_code.co_filename
+        if u.exc_type.__name__ == "InvalidStateError" and from_awscrt:
+            return
+        default(u)
+
+    sys.unraisablehook = hook
+
+
 def main(argv: list[str] | None = None) -> int:
-    load_dotenv()
+    _quiet_awscrt_noise()
+    load_dotenv(override=True)  # the repo .env wins over keys exported in your shell
     args = build_parser().parse_args(argv)
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,

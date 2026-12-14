@@ -28,6 +28,7 @@ import soxr
 from .dataset import Clip
 from .registry import ServiceSpec, build_service
 from .results import ResultWriter
+from .stt_bench import _stream_once
 
 log = logging.getLogger("svbench.tts")
 
@@ -50,6 +51,22 @@ async def _synthesize(tts: Any, text: str) -> tuple[np.ndarray, int, float | Non
     return audio, rate, ttfb
 
 
+async def _transcribe(stt: Any, spec: ServiceSpec, pcm16: np.ndarray) -> str:
+    """Use the judge the same way the STT bench does.
+
+    Some services (Azure, for example) only offer streaming recognition, so we
+    stream when the config says so or when the plugin cannot do one-shot requests.
+    """
+    from livekit import rtc
+
+    one_shot = getattr(stt.capabilities, "offline_recognize", True)
+    if spec.mode == "batch" and one_shot:
+        ev = await stt.recognize(rtc.AudioFrame(pcm16.tobytes(), 16000, 1, len(pcm16)))
+        return ev.alternatives[0].text.strip() if ev.alternatives else ""
+    result = await _stream_once(stt, pcm16, 16000)
+    return result["hypothesis"]
+
+
 async def run(
     tts_services: list[ServiceSpec],
     judge: ServiceSpec,
@@ -57,7 +74,6 @@ async def run(
     *,
     out_dir: str = "results",
 ) -> str:
-    from livekit import rtc
     from livekit.agents.utils import http_context
 
     async with http_context.open():
@@ -92,12 +108,7 @@ async def run(
                             judges[clip.lane] = build_service(judge, clip.lane)
                         x16 = soxr.resample(audio.astype(np.float32) / 32768, rate, 16000)
                         pcm16 = (np.clip(x16, -1, 1) * 32767).astype(np.int16)
-                        ev = await judges[clip.lane].recognize(
-                            rtc.AudioFrame(pcm16.tobytes(), 16000, 1, len(pcm16))
-                        )
-                        row["hypothesis"] = (
-                            ev.alternatives[0].text.strip() if ev.alternatives else ""
-                        )
+                        row["hypothesis"] = await _transcribe(judges[clip.lane], judge, pcm16)
                     except Exception as e:
                         log.warning("%s %s failed: %s", spec.id, clip.clip_id, e)
                         row["error"] = f"{type(e).__name__}: {e}"

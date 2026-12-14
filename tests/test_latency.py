@@ -32,6 +32,12 @@ def test_speech_end_ignores_trailing_silence():
     assert speech_end_s(clip, RATE) == pytest.approx(1.2, abs=0.011)
 
 
+def test_speech_end_ignores_a_click_after_the_last_word():
+    # Speech ends at 1.2 s; a 60 ms click at 1.9 s must not move the end.
+    clip = np.concatenate([silence(0.2), tone(1.0), silence(0.7), tone(0.06), silence(0.3)])
+    assert speech_end_s(clip, RATE) == pytest.approx(1.2, abs=0.011)
+
+
 def test_timed_levels_onset_after():
     # 10 ms frames arriving at 0.00, 0.01, ...; speech starts at frame 50 (0.50 s)
     arrival = [0.01 * (i + 1) for i in range(100)]

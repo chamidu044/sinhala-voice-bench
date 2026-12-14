@@ -57,13 +57,24 @@ def first_onset(
     return None
 
 
-def speech_end_s(samples: np.ndarray, sample_rate: int, *, floor_dbfs: float = -50.0) -> float:
+def speech_end_s(
+    samples: np.ndarray,
+    sample_rate: int,
+    *,
+    floor_dbfs: float = -50.0,
+    min_run_ms: int = 150,
+    max_gap_ms: int = 50,
+) -> float:
     """Seconds from the start of a clip to the end of its speech.
 
     Recordings usually have some silence after the last word. Latency must be
     counted from the end of the words, not the end of the file, otherwise every
     agent looks faster than it is. The threshold follows the clip's own peak
     (30 dB below it), so quiet and loud recordings are treated alike.
+
+    A click, a breath or a mouse tap after the last word is loud but short, so
+    only stretches of sound at least ``min_run_ms`` long count as speech. Small
+    dips inside a word (up to ``max_gap_ms``) do not break a stretch.
     """
     levels = frame_dbfs(samples, sample_rate)
     if len(levels) == 0:
@@ -72,7 +83,20 @@ def speech_end_s(samples: np.ndarray, sample_rate: int, *, floor_dbfs: float = -
     loud = np.nonzero(levels > threshold)[0]
     if len(loud) == 0:
         return len(samples) / sample_rate
-    return (int(loud[-1]) + 1) * FRAME_MS / 1000
+    max_gap = max_gap_ms // FRAME_MS + 1
+    min_run = max(1, min_run_ms // FRAME_MS)
+    # Group loud frames into stretches, allowing short gaps inside a stretch.
+    runs: list[tuple[int, int]] = []
+    run_start = prev = int(loud[0])
+    for i in map(int, loud[1:]):
+        if i - prev > max_gap:
+            runs.append((run_start, prev))
+            run_start = i
+        prev = i
+    runs.append((run_start, prev))
+    speech = [r for r in runs if r[1] - r[0] + 1 >= min_run]
+    last = speech[-1][1] if speech else runs[-1][1]
+    return (last + 1) * FRAME_MS / 1000
 
 
 @dataclass

@@ -29,7 +29,7 @@ from livekit.agents import Agent, AgentServer, AgentSession, JobContext, cli
 
 from ..registry import build_service, load_pipeline
 
-load_dotenv()
+load_dotenv(override=True)  # the repo .env wins over keys exported in your shell
 log = logging.getLogger("svbench.agent")
 
 server = AgentServer()

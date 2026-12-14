@@ -1,5 +1,8 @@
 # Secrets: never commit these
 .env
+# Any JSON file in the project root (for example a Google service account key).
+# Keep key files outside the project folder anyway.
+/*.json
 *.json.key
 *credentials*.json
 keys/

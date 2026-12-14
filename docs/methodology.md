@@ -30,6 +30,7 @@ Applied identically to references and transcripts (`src/svbench/metrics/normaliz
 - **Mixed error rate** (code-mixed lane only) = WER after both texts pass through the spelling lexicon `data/lexicon/code_mixed.tsv`, which maps Sinhala-script spellings of English words ("ඕඩර්") to the Latin spelling used in references ("order"). We also report errors on Sinhala words and on English words separately, charged to the script of the reference word.
 - **Final transcript time (p50)**: in streaming mode, time from the end of the audio we sent to the last final transcript. It includes one second of trailing silence handling, so compare services with each other, not with other benchmarks.
 - **95% CI**: percentile bootstrap over clips (2,000 resamples, fixed seed). If two services' intervals overlap a lot, treat them as tied.
+- **Repeats**: the same audio does not always get the same transcript; we saw one service switch between "order" and "ඕර්ඩර්" on the same clip. Published runs use `svbench stt --repeats 3`. The headline WER and its CI come from the first pass only (sending a clip again doesn't make it a new clip), and the "WER % across repeats" column shows the lowest and highest WER over all passes.
 
 Streaming services get audio in 20 ms frames at real-time speed, then one second of silence. Batch-only services (marked `mode: batch`) get the whole clip at once and are not given a final transcript time.
 
