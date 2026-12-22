@@ -3,9 +3,7 @@
 **How well do today's voice AI services understand and speak Sinhala?**
 This project measures it in the open: speech-to-text accuracy, how fast a voice agent replies, and how understandable Sinhala text-to-speech is. We test three kinds of speech people in Sri Lanka actually use: Sinhala, Sri Lankan English, and the everyday mix of both ("මගේ order එක තාම deliver වෙලා නෑ").
 
-> **Status:** early work in progress (v0.1 in development, target January 2027). The code runs; the test set is being recorded. Numbers will appear below once the first full run is done.
-
-<!-- Chamidu: add one or two sentences here, in your own words, about why you started this. -->
+> **Status:** early results (December 2026). The first full run is done: 180 clips from 3 volunteer speakers, who each read the same 60 lines. That's a small test set, so please read the notes above the leaderboard before quoting a number. More speakers are planned for v0.1 (target January 2027).
 
 ---
 
@@ -21,6 +19,14 @@ Voice agents are spreading fast: call centres, delivery updates, bank helplines.
 Google's FLEURS, the usual multilingual speech test set, has no Sinhala. The open-source turn detectors in LiveKit and Pipecat do not support Sinhala yet. This benchmark is a small step towards filling that gap, and everything in it (code, method, public test clips, raw results) is open so anyone can check it, rerun it or add to it.
 
 ## Leaderboard
+
+A few things to know before reading these tables:
+
+- **These are early results from a small test set.** There are 3 speakers, and each one read the same 60 lines (20 per lane). One speaker is much harder for every service in Sinhala, so the Sinhala averages move a lot with that one person.
+- **The order isn't a ranking.** Rows are sorted by error rate, but when two services' 95% ranges overlap, treat them as tied. In Sinhala there's no clear winner yet.
+- **Numbers count the same written as digits or as words** ("four five two one" = "4521"), and so does a word written as one piece or two. These scoring rules were added after we saw the first results. The same data scored the original way is in [`results/leaderboard-rules1.md`](results/leaderboard-rules1.md), and [docs/methodology.md](docs/methodology.md) explains both.
+- **Text-to-speech scores depend on the judge.** A speech-to-text service (named in the "Judge STT" column) transcribes each voice, so its own mistakes are mixed in. Only compare voices that had the same judge.
+- **Text-to-speech latency isn't measured reliably yet.** The "First audio" numbers changed a lot between runs with the same voices, so please don't quote them.
 
 <!-- LEADERBOARD:START -->
 #### Speech-to-text: Sinhala
@@ -148,7 +154,7 @@ tests/          unit tests (no network, no keys)
 
 ## The test set
 
-About 250 short clips across the three lanes, mostly recorded by volunteers with written consent, plus a selection from Google's openly licensed Sinhala corpus (OpenSLR 52). 30% of clips are kept private so nobody can tune a model on them. No customer call audio is ever used. Details: [docs/datacard.md](docs/datacard.md). If you'd like to lend your voice, see [docs/recording-guide.md](docs/recording-guide.md).
+Right now: 180 short clips across the three lanes, recorded by 3 volunteers who each read the same 60-line script. The plan for v0.1 is more speakers, and possibly some clips from Google's openly licensed Sinhala corpus (OpenSLR 52). The script itself is public (`data/prompts/prompts.csv`), but the audio for about 30% of clips is never published. That way, a service can't have been trained on those exact recordings. No customer call audio is ever used. Details: [docs/datacard.md](docs/datacard.md). If you'd like to lend your voice, see [docs/recording-guide.md](docs/recording-guide.md).
 
 ## Roadmap
 

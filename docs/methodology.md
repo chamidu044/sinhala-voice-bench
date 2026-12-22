@@ -57,11 +57,11 @@ Streaming services get audio in 20 ms frames at real-time speed, then one second
 
 ## TTS round trip
 
-Each sentence is synthesised by the TTS voice, resampled to 16 kHz, and transcribed in batch mode by a fixed judge STT (Azure by default, stated in the table). **Round-trip CER** is the CER between the original sentence and the judge's transcript. It mixes TTS and judge errors, so it's only meaningful for comparing voices with the same judge. **First audio p50** is time from request to first audio chunk.
+Each sentence is synthesised by the TTS voice, resampled to 16 kHz, and transcribed in batch mode by a fixed judge STT (Azure by default, stated in the table). **Round-trip CER** is the CER between the original sentence and the judge's transcript. It mixes TTS and judge errors, so it's only meaningful for comparing voices with the same judge. **First audio p50** is time from request to first audio chunk. It isn't reliable yet: with the same Azure voices it was about 130 to 190 ms on 17 December and about 525 ms on 22 December. We think that's down to connection setup or the network, not the voices, so we don't quote it until we can measure it cleanly.
 
 ## Hidden split
 
-About 30% of clips are never published. Scores include them. If a service suddenly does much better on public clips than hidden ones, that's a sign of tuning on the public set.
+The audio for about 30% of clips is never published. Scores include these clips. Their *text* isn't secret: every clip is a line from the public script (`data/prompts/prompts.csv`), and the transcripts each service returned are in `results/`. So the hidden split protects against tuning on the public recordings, not on the sentences. If a service suddenly does much better on public clips than hidden ones, that's a sign of tuning on the public audio.
 
 ## Known limitations
 

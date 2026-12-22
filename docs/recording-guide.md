@@ -23,7 +23,7 @@ One file per line. The easiest way: name each recording with its line number (1 
 
 ## What happens next
 
-The team trims silence, converts to 16 kHz WAV, checks the transcript twice, and puts 70% of the clips in the public test set and 30% in a hidden set used only for scoring. You can ask for your clips to be removed at any time.
+The team trims silence, converts to 16 kHz WAV, checks the transcript twice, and publishes the audio for about 70% of the clips. The other 30% are kept private and used only for scoring (the sentences themselves come from a public script). You can ask for your clips to be removed at any time.
 
 ---
 

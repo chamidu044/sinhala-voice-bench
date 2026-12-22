@@ -15,6 +15,7 @@ data/audio/
 *.m4a
 
 # Big or private outputs
+*.bak
 results/**/tts-audio-*/
 results/**/e2e-audio-*/
 results/agent-metrics/
