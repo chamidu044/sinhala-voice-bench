@@ -13,7 +13,7 @@
 4. My name will not be published. My recordings will be labelled with an anonymous ID (for example `spk07`). Only these details may be published with that ID: gender, age range (for example 25-34), and province or district. I can choose not to share any of them.
 5. I will not say my real name, phone number, ID number, address or other personal details in the recordings.
 6. I understand the project does not allow the data to be used to identify me or to clone my voice, but that once data is public it cannot be fully controlled.
-7. I can ask for my recordings to be removed at any time by emailing TODO. They will be removed from the next release and from the hidden set. Copies that others already downloaded can't be recalled.
+7. I can ask for my recordings to be removed at any time by emailing chs.himantha@gmail.com. They will be removed from the next release and from the hidden set. Copies that others already downloaded can't be recalled.
 8. Taking part is voluntary and unpaid. I am 18 or older.
 
 ## Optional details (you may leave any blank)

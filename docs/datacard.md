@@ -48,4 +48,4 @@
 
 ## Contact and withdrawal
 
-A speaker can ask for their clips to be removed at any time: TODO (contact email). Removed clips are dropped from the next release and from the hidden split.
+A speaker can ask for their clips to be removed at any time: email chs.himantha@gmail.com. Removed clips are dropped from the next release and from the hidden split.
