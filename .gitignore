@@ -7,7 +7,7 @@
 *credentials*.json
 keys/
 
-# Audio lives on Hugging Face, not in Git
+# Audio is never stored in Git (the public share will go on Hugging Face)
 data/audio/
 *.wav
 *.flac

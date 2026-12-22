@@ -3,7 +3,7 @@
 *Template. Have it reviewed before use; this is not legal advice. Voice recordings are personal data under Sri Lanka's Personal Data Protection Act, No. 9 of 2022.*
 
 **Project:** Sinhala Voice Bench, an open benchmark that measures how well voice AI services work for Sinhala, Sri Lankan English and code-mixed speech.
-**Run by:** TODO (name, contact email)
+**Run by:** Chamidu Himantha, chs.himantha@gmail.com
 
 ## What you are agreeing to
 

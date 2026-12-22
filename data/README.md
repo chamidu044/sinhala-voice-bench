@@ -2,7 +2,7 @@
 
 | File | What it is |
 | --- | --- |
-| `manifest.jsonl` | The list of test clips (create it from `manifest.example.jsonl`). Text only; audio lives on Hugging Face. |
+| `manifest.jsonl` | The list of test clips (create it from `manifest.example.jsonl`). Text only. The audio isn't in Git; the public share will go on Hugging Face later. |
 | `manifest.example.jsonl` | Four example lines showing the format. |
 | `prompts/prompts.csv` | Recording script: 60 lines, 20 per lane, across banking, delivery, telco, appointments, utilities, insurance, travel and short "general" turns. Review the wording before recording. |
 | `lexicon/code_mixed.tsv` | Spelling variants of English words in Sinhala script, used by the mixed error rate. |

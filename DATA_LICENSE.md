@@ -2,7 +2,7 @@
 
 The **code** in this repository is under the Apache 2.0 licence (see `LICENSE`).
 
-The **audio and transcripts** are not stored in this repository. They are published separately on Hugging Face, and every clip carries its own licence in the `license` field of `data/manifest.jsonl`:
+The **audio** is not stored in this repository, and it isn't published anywhere yet. The public share of the clips will go on Hugging Face once every speaker has signed the consent form. Every clip carries its own licence in the `license` field of `data/manifest.jsonl`:
 
 | Source | Licence |
 | --- | --- |

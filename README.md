@@ -16,7 +16,7 @@ Voice agents are spreading fast: call centres, delivery updates, bank helplines.
 - How long does a caller wait for the agent to answer, measured the way a caller experiences it?
 - Does the Sinhala voice actually sound understandable?
 
-Google's FLEURS, the usual multilingual speech test set, has no Sinhala. The open-source turn detectors in LiveKit and Pipecat do not support Sinhala yet. This benchmark is a small step towards filling that gap, and everything in it (code, method, public test clips, raw results) is open so anyone can check it, rerun it or add to it.
+Google's FLEURS, the usual multilingual speech test set, has no Sinhala. The open-source turn detectors in LiveKit and Pipecat do not support Sinhala yet. This benchmark is a small step towards filling that gap, The code, the method, the test script and the raw results are all open, so anyone can check them, rerun them or add to them. The recordings aren't published yet: we'll release the public share of the audio once every speaker has signed the consent form.
 
 ## Leaderboard
 
