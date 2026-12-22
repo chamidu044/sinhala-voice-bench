@@ -7,7 +7,7 @@
 
 ## What you are agreeing to
 
-1. I will record about 25 short sentences from a script, in my own voice.
+1. I will record 60 short sentences from a script, in my own voice. Any ID numbers or number plates in the script are made up.
 2. My recordings and their transcripts may be used to test speech technology and published as part of an open test set under the **Creative Commons Attribution 4.0 (CC BY 4.0)** licence. This means others may also use them, including commercially, as long as they credit the project.
 3. Some of my recordings may instead be kept in a private "hidden" set that is used only for scoring and is never published.
 4. My name will not be published. My recordings will be labelled with an anonymous ID (for example `spk07`). Only these details may be published with that ID: gender, age range (for example 25-34), and province or district. I can choose not to share any of them.

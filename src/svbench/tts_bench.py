@@ -81,9 +81,14 @@ async def run(
             audio_dir = writer.path.parent / f"tts-audio-{writer.run_id}"
             judges: dict[str, Any] = {}
             for spec in tts_services:
+                said: set[tuple[str, str]] = set()
                 for clip in clips:
                     if clip.lane not in spec.languages:
                         continue
+                    # Several speakers read the same script line; a voice only needs to say it once.
+                    if (clip.lane, clip.text) in said:
+                        continue
+                    said.add((clip.lane, clip.text))
                     row: dict[str, Any] = {
                         "service_id": spec.id,
                         "provider": spec.provider,

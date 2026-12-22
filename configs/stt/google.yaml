@@ -1,7 +1,9 @@
 # Google Cloud Speech-to-Text v2, Chirp 2 model.
 # Keys: GOOGLE_APPLICATION_CREDENTIALS (path to a service account JSON) and GOOGLE_CLOUD_PROJECT
-# Sinhala on chirp_2 is listed for asia-southeast1 (Dec 2026). Streaming support for Sinhala is NOT confirmed:
-# if the smoke test fails, set mode: batch and say so in the results.
+# Sinhala (si-LK) on chirp_2 is listed only in asia-southeast1 (Google docs, checked Dec 22 2026).
+# Chirp 2 streaming covers only 16 languages and Sinhala is not one of them, so this runs as
+# batch: one synchronous Recognize call per clip. All three lanes use batch so they compare fairly.
+# Like ElevenLabs, it gets no streaming latency number; say so in the results.
 id: google-chirp2
 kind: stt
 provider: google
@@ -17,6 +19,6 @@ options:
   model: chirp_2
   location: asia-southeast1
   detect_language: false
-mode: stream
+mode: batch
 price_usd_per_min: 0.016
 price_note: "List price Dec 2026; new Google Cloud accounts get $300 credit"

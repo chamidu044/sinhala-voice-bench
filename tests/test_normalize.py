@@ -34,3 +34,10 @@ def test_script_of():
     assert script_of("ගිණුම") == "si"
     assert script_of("order") == "latin"
     assert script_of("123") == "other"
+
+
+def test_spelling_variants_are_treated_as_one_word():
+    from svbench.metrics.normalize_si import normalize
+
+    assert normalize("වේලාවක් ඕනේ.") == normalize("වෙලාවක් ඕනෙ")
+    assert normalize("වේලාවට") == "වෙලාවට"

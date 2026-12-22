@@ -36,10 +36,21 @@ def environment_info() -> dict[str, Any]:
 
 
 class ResultWriter:
-    def __init__(self, bench: str, out_dir: str | Path = "results"):
-        today = _dt.date.today().isoformat()
-        self.run_id = f"{today}-{uuid.uuid4().hex[:6]}"
-        self.path = Path(out_dir) / today / f"{bench}-{self.run_id}.jsonl"
+    def __init__(
+        self, bench: str, out_dir: str | Path = "results", resume: str | Path | None = None
+    ):
+        if resume:
+            # Keep adding to an interrupted run, under its own run id.
+            self.path = Path(resume)
+            first = next(
+                (ln for ln in self.path.read_text(encoding="utf-8").splitlines() if ln.strip()),
+                None,
+            )
+            self.run_id = json.loads(first)["run_id"] if first else self.path.stem.split("-", 1)[1]
+        else:
+            today = _dt.date.today().isoformat()
+            self.run_id = f"{today}-{uuid.uuid4().hex[:6]}"
+            self.path = Path(out_dir) / today / f"{bench}-{self.run_id}.jsonl"
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.bench = bench
         self._env = environment_info()

@@ -19,7 +19,7 @@ Thank you for lending your voice! This takes about 20 minutes. Your recordings h
 
 ## File names
 
-One file per line, named with your speaker ID and the prompt ID, for example `spk07_mx-003.m4a`. Send them via the shared folder link you were given.
+One file per line. The easiest way: name each recording with its line number (1 to 60) and send them as one zip through the Google Form; see the PDF guide. Files named with speaker and prompt ID (for example `spk07_mx-003.m4a`) also work.
 
 ## What happens next
 

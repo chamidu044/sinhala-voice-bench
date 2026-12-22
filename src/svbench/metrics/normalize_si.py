@@ -42,6 +42,16 @@ _WHITESPACE_RE = re.compile(r"\s+")
 
 SINHALA_BLOCK = (0x0D80, 0x0DFF)
 
+# Same word, two accepted spellings. Spoken Sinhala shortens some vowels that
+# formal writing keeps long, and services pick either form. Each entry maps the
+# start of a word to one chosen spelling, so inflected forms follow too
+# (වේලාවක් -> වෙලාවක්). Keep this list short: add only pairs a native reader
+# would call the same word spelt two ways, never two different words.
+SPELLING_VARIANTS = {
+    "වේලාව": "වෙලාව",  # time; spoken with a short e, written long
+    "ඕනේ": "ඕනෙ",  # need; final vowel written long or short
+}
+
 
 def _is_punctuation_or_symbol(ch: str) -> bool:
     cat = unicodedata.category(ch)
@@ -59,7 +69,14 @@ def normalize(text: str) -> str:
     text = _APOSTROPHES_RE.sub("", text)
     text = "".join(" " if _is_punctuation_or_symbol(ch) else ch for ch in text)
     text = text.lower()  # only affects Latin letters; Sinhala has no case
-    return _WHITESPACE_RE.sub(" ", text).strip()
+    return " ".join(_one_spelling(w) for w in text.split())
+
+
+def _one_spelling(word: str) -> str:
+    for variant, chosen in SPELLING_VARIANTS.items():
+        if word.startswith(variant):
+            return chosen + word[len(variant) :]
+    return word
 
 
 def script_of(token: str) -> str:

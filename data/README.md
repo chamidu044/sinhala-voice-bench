@@ -9,3 +9,17 @@
 | `consent_form.md` | Template consent form for volunteer speakers. |
 
 Audio goes in `data/audio/` (ignored by Git) or wherever `SVBENCH_DATA_DIR` points.
+
+## Adding recordings
+
+Put one speaker's files in a folder and run:
+
+```
+uv run svbench import-recordings path/to/folder --numbered --speaker spk02   # files numbered 1..60 in script order
+uv run svbench import-recordings path/to/folder                              # files named like spk07_mx-003.m4a
+```
+
+Add `--dry-run` first to see which file becomes which clip. The command converts each file to 16 kHz mono WAV in `data/audio/<lane>/`, adds it to `manifest.jsonl` with the script line as its transcript, and puts about 30% of clips in the hidden split (chosen by a hash of the clip id, so it never changes). Then listen to the clips and fix any transcript where the speaker changed the words.
+
+`manifest.pilot.jsonl` keeps the first four test clips from before the full script existed. They aren't used in results.
+

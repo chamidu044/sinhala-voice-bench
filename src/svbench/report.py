@@ -19,6 +19,7 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
+from .dataset import load_manifest
 from .metrics.errors import Lexicon, char_alignment, mixed_error_rate, word_alignment
 from .metrics.stats import bootstrap_ci, percentile
 from .results import read_results
@@ -285,6 +286,11 @@ def to_markdown(stt: list[dict], tts: list[dict], e2e: list[dict]) -> str:
     parts.append(
         "_Lower is better everywhere. See docs/methodology.md for how each number is computed._"
     )
+    if stt:
+        parts.append(
+            "_A dash for final transcript time means a batch service: it answers after the "
+            "whole clip is uploaded, so there is no live-streaming delay to measure._"
+        )
     return "\n".join(parts)
 
 
@@ -319,8 +325,16 @@ def build(
     lexicon_path: str = "data/lexicon/code_mixed.tsv",
     readme: str | None = "README.md",
     configs_dir: str | None = "configs",
+    manifest: str | None = "data/manifest.jsonl",
 ) -> str:
     rows = list(read_results(results_dir))
+    # Transcripts get corrected after a run (someone listens and fixes a word).
+    # Score against the manifest as it is now, so a fix doesn't need a paid re-run.
+    if manifest and Path(manifest).exists():
+        current = {c.clip_id: c.text for c in load_manifest(manifest)}
+        for r in rows:
+            if r.get("bench") == "stt" and r.get("clip_id") in current:
+                r["reference"] = current[r["clip_id"]]
     # Only show services that are still enabled in configs/. A renamed or
     # disabled service keeps its old results on disk, but drops off the board.
     active = _active_service_ids(configs_dir) if configs_dir else set()

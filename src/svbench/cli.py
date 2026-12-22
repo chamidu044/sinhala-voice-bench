@@ -1,6 +1,7 @@
 """Command line entry point: `svbench <command>`.
 
     svbench check-env                 which API keys are set (never prints the keys)
+    svbench import-recordings DIR     turn a folder of volunteer recordings into clips
     svbench validate-data             check the manifest and that every audio file exists
     svbench stt  --limit 5            smoke test: 5 clips per lane through every STT service
     svbench stt                       the full speech-to-text bench
@@ -23,7 +24,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from . import dataset
+from . import dataset, importer
 from .registry import load_pipeline, load_service, load_services
 
 ENV_GROUPS = {
@@ -103,6 +104,7 @@ def cmd_stt(args) -> int:  # type: ignore[no-untyped-def]
             concurrency=args.concurrency,
             repeats=args.repeats,
             data_dir=args.data_dir,
+            resume=args.resume,
         )
     )
     print(f"wrote {path}\nnext: svbench report")
@@ -174,6 +176,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--data-dir", default=None)
     sp.set_defaults(func=cmd_validate_data)
 
+    sp = sub.add_parser("import-recordings", help="convert a folder of recordings into clips")
+    importer.add_arguments(sp)
+    sp.set_defaults(func=importer.run)
+
     sp = sub.add_parser("stt", help="run the speech-to-text bench")
     data_opts(sp)
     sp.add_argument("--services-dir", default="configs/stt")
@@ -187,6 +193,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=1,
         help="send every clip N times; services are not always consistent (3 for published runs)",
+    )
+    sp.add_argument(
+        "--resume",
+        metavar="RESULTS_FILE",
+        help="continue an interrupted run: skip what that file already has, retry its failures",
     )
     sp.set_defaults(func=cmd_stt)
 
