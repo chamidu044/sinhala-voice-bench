@@ -148,7 +148,9 @@ def cmd_e2e(args) -> int:  # type: ignore[no-untyped-def]
 def cmd_report(args) -> int:  # type: ignore[no-untyped-def]
     from . import report
 
-    md = report.build(args.results, readme=None if args.no_readme else "README.md")
+    md = report.build(
+        args.results, readme=None if args.no_readme else "README.md", rules=args.rules
+    )
     print(md)
     return 0
 
@@ -222,6 +224,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("report", help="rebuild the leaderboard")
     sp.add_argument("--results", default="results")
     sp.add_argument("--no-readme", action="store_true", help="do not update README.md")
+    sp.add_argument(
+        "--rules",
+        type=int,
+        choices=(1, 2),
+        default=2,
+        help="scoring rules: 2 (default) or 1, the first published rules, written to leaderboard-rules1.*",
+    )
     sp.set_defaults(func=cmd_report)
     return p
 

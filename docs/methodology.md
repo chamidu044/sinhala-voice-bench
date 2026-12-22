@@ -21,7 +21,16 @@ Applied identically to references and transcripts (`src/svbench/metrics/normaliz
 5. Lowercase (affects Latin letters only).
 6. Collapse whitespace.
 
-**Not normalised, on purpose:** numbers written as words versus digits ("දහය" versus "10"), and spelling variants of Sinhala words. Both count as errors in v0.1. CER softens spelling differences. Number handling is a known limitation, listed below.
+Spelling variants of Sinhala words are handled by a short list, described under the metrics below.
+
+### Scoring rules v2: numbers and split words
+
+**These two rules were added on 22 December 2026, after we had seen the first full results.** We added them because reading the transcripts showed that much of the gap between services came from how they *write* things, not from what they *heard*. Because the rules came after the results, we publish both versions: `results/leaderboard.md` uses v2, and `results/leaderboard-rules1.md` is the same data scored the original way (`svbench report --rules 1`). Both rules apply to every service and every lane, to the reference and the transcript alike (`src/svbench/metrics/numbers.py`).
+
+1. **A number counts the same as digits or as words.** "එක දෙක තුන හතර පහ හය" and "123456" match, and so do "four five two one", "4 5 2 1", "452 1" and "4521". The same goes for "forty two" and "42", "twenty third" and "23rd", "දහයට" and "10 ට", and "පන්දහසක්" and "5000". "10:00" counts as "10", "5,000" as "5000", and "07" as "7". Digits next to each other are joined, so **a whole number counts as one word**. Getting one digit of a 9-digit ID wrong is one error, not nine, and the number lines now have fewer reference words than before. The Sinhala word "එක" only counts as the number 1 when it's next to another number word. On its own it usually means "the" ("order එක"), and writing "1" there is still an error.
+2. **A word written as one piece or as two still matches.** "කාඩ් පත" matches "කාඩ්පත", and "නැතිවුණා" matches "නැති වුණා". We only join or split when the result exactly rebuilds a word, or a pair of neighbouring words, in that clip's reference. Sinhala spacing varies between writers, and services differ the same way.
+
+Under v1 these differences counted as full errors. The v1 numbers are still useful for showing how a service formats its output.
 
 ## Speech-to-text metrics
 
@@ -58,7 +67,8 @@ About 30% of clips are never published. Scores include them. If a service sudden
 
 - About 250 clips is small. Treat differences inside the confidence intervals as ties.
 - Volunteer speakers are not a representative sample of Sri Lanka (age, region, accent).
-- Number words versus digits are not normalised.
+- Number and word-splitting rules (v2) were added after seeing results. Both versions are published. Other formatting choices, such as "5 lakhs" versus "5,00,000", still count as errors.
+- Only 3 speakers, each reading the same 60 lines. One speaker (spk03) is much harder for every service in Sinhala, so Sinhala averages swing with that speaker.
 - Round-trip CER is not naturalness. A human listening panel is planned for v1.0.
 - Provider models change without notice. Every result row records the date and versions; results are a snapshot.
 

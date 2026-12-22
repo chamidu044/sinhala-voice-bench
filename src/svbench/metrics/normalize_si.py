@@ -23,6 +23,13 @@ from __future__ import annotations
 import re
 import unicodedata
 
+from . import numbers
+
+# Which scoring rules to use. 1 = as first published (Dec 2026, no number handling).
+# 2 = numbers as digits or words score the same, and a word split in two still
+# matches (see numbers.py). Set by `svbench report --rules`.
+SCORING_RULES = 2
+
 # Invisible characters that change the string but not what a reader sees.
 _INVISIBLE = {
     "​",  # zero-width space
@@ -66,10 +73,15 @@ def normalize(text: str) -> str:
     text = unicodedata.normalize("NFC", text)
     text = _INVISIBLE_RE.sub("", text)
     text = "".join(_SINHALA_DIGITS.get(ch, ch) for ch in text)
+    if SCORING_RULES >= 2:
+        text = numbers.before_punctuation(text)
     text = _APOSTROPHES_RE.sub("", text)
     text = "".join(" " if _is_punctuation_or_symbol(ch) else ch for ch in text)
     text = text.lower()  # only affects Latin letters; Sinhala has no case
-    return " ".join(_one_spelling(w) for w in text.split())
+    words = [_one_spelling(w) for w in text.split()]
+    if SCORING_RULES >= 2:
+        words = numbers.canonical_numbers(words)
+    return " ".join(words)
 
 
 def _one_spelling(word: str) -> str:

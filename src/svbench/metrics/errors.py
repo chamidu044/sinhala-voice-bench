@@ -16,6 +16,8 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import normalize_si
+from .numbers import join_split_words
 from .normalize_si import normalize, script_of
 
 
@@ -86,8 +88,13 @@ def _rate(alignments: Iterable[Alignment]) -> float:
     return errors / ref_len if ref_len else 0.0
 
 
+def _join_if_v2(ref: list[str], hyp: list[str]) -> list[str]:
+    return join_split_words(ref, hyp) if normalize_si.SCORING_RULES >= 2 else hyp
+
+
 def word_alignment(ref: str, hyp: str) -> Alignment:
-    return align(normalize(ref).split(), normalize(hyp).split())
+    ref_tokens = normalize(ref).split()
+    return align(ref_tokens, _join_if_v2(ref_tokens, normalize(hyp).split()))
 
 
 def char_alignment(ref: str, hyp: str) -> Alignment:
@@ -159,7 +166,7 @@ def mixed_error_rate(refs: Sequence[str], hyps: Sequence[str], lexicon: Lexicon)
     for ref, hyp in zip(refs, hyps, strict=True):
         ref_raw = normalize(ref).split()
         ref_tokens = lexicon.apply(ref_raw)
-        hyp_tokens = lexicon.apply(normalize(hyp).split())
+        hyp_tokens = _join_if_v2(ref_tokens, lexicon.apply(normalize(hyp).split()))
         a = align(ref_tokens, hyp_tokens)
         alignments.append(a)
         # Script is judged on the reference as written by the transcriber.

@@ -326,7 +326,12 @@ def build(
     readme: str | None = "README.md",
     configs_dir: str | None = "configs",
     manifest: str | None = "data/manifest.jsonl",
+    rules: int = 2,
 ) -> str:
+    from .metrics import normalize_si
+
+    # rules=1 rebuilds the board as first scored, into leaderboard-rules1.*, for comparison.
+    normalize_si.SCORING_RULES = rules
     rows = list(read_results(results_dir))
     # Transcripts get corrected after a run (someone listens and fixes a word).
     # Score against the manifest as it is now, so a fix doesn't need a paid re-run.
@@ -348,10 +353,11 @@ def build(
 
     out = Path(results_dir)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "leaderboard.md").write_text(md + "\n", encoding="utf-8")
-    _write_csv(out / "leaderboard.csv", {"stt": stt, "tts": tts, "e2e": e2e})
+    name = "leaderboard" if rules >= 2 else f"leaderboard-rules{rules}"
+    (out / f"{name}.md").write_text(md + "\n", encoding="utf-8")
+    _write_csv(out / f"{name}.csv", {"stt": stt, "tts": tts, "e2e": e2e})
 
-    if readme and Path(readme).exists():
+    if readme and rules >= 2 and Path(readme).exists():
         text = Path(readme).read_text(encoding="utf-8")
         if README_START in text and README_END in text:
             head, rest = text.split(README_START, 1)
